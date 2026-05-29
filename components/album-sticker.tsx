@@ -1,10 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { getStickerImagePath, getStickerCode, getAvailableCountries } from '@/lib/album-images'
-import { Sparkles, Lock, Plus } from 'lucide-react'
+
+
 
 interface AlbumStickerProps {
   countryCode: string
@@ -30,25 +31,14 @@ export function AlbumSticker({
   className,
 }: AlbumStickerProps) {
   const [imageError, setImageError] = useState(false)
-  const [showUnlockAnimation, setShowUnlockAnimation] = useState(false)
   const imagePath = getStickerImagePath(countryCode, stickerNumber)
   const stickerCode = getStickerCode(countryCode, stickerNumber)
-
-  // Trigger unlock animation when isUnlocked changes to true
-  useEffect(() => {
-    if (isUnlocked) {
-      setShowUnlockAnimation(true)
-      const timer = setTimeout(() => setShowUnlockAnimation(false), 2000)
-      return () => clearTimeout(timer)
-    }
-  }, [isUnlocked])
+  const hasAnySticker = quantity > 0
 
   return (
     <div
       className={cn(
         'relative aspect-[3/4] cursor-pointer transition-all duration-300 hover:scale-105',
-        !isOwned && 'opacity-50',
-        showUnlockAnimation && 'animate-pulse shadow-[0_0_30px_var(--color-primary)]/50',
         className
       )}
       onClick={onClick}
@@ -59,31 +49,6 @@ export function AlbumSticker({
           {stickerCode}
         </div>
       </div>
-
-      {/* Pasted Indicator */}
-      {isOwned && isPasted && (
-        <div className="absolute top-1 right-1 z-10">
-          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-success shadow-[0_0_10px_var(--color-success)]">
-            <Sparkles className="h-3 w-3 text-success-foreground" />
-          </div>
-        </div>
-      )}
-
-      {/* Extras Indicator */}
-      {isOwned && extras > 0 && (
-        <div className="absolute bottom-1 right-1 z-10">
-          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary shadow-[0_0_10px_var(--color-primary)]">
-            <Plus className="h-3 w-3 text-primary-foreground" />
-          </div>
-        </div>
-      )}
-
-      {/* Lock Icon for Unowned */}
-      {!isOwned && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/20 z-10">
-          <Lock className="h-6 w-6 text-white/40" />
-        </div>
-      )}
 
       {/* Sticker Image */}
       <div className="relative h-full w-full">
@@ -101,19 +66,14 @@ export function AlbumSticker({
             fill
             className={cn(
               'object-contain p-1 transition-all duration-500',
-              !isOwned && 'grayscale brightness-75',
-              isOwned && showUnlockAnimation && 'grayscale-0 brightness-100'
+              !hasAnySticker && 'grayscale brightness-75',
+              hasAnySticker && 'grayscale-0 brightness-100'
             )}
             onError={() => setImageError(true)}
             sizes="(max-width: 768px) 80px, 96px"
           />
         )}
       </div>
-
-      {/* Glow Effect for Unlocked */}
-      {showUnlockAnimation && (
-        <div className="absolute inset-0 bg-primary/20 animate-pulse rounded" />
-      )}
     </div>
   )
 }

@@ -243,12 +243,12 @@ function AlbumPageContent({ teams, players, userStickersMap: initialMap, userId 
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {availableCountries.map(country => {
-            const owned = getCountryOwnedStickers(country.code)
+            const pasted = getCountryPastedStickers(country.code)
             const totalStickers = country.skipStickers 
               ? country.stickerCount - country.skipStickers.length 
               : country.stickerCount
             const iconPath = getCountryIconPath(country.code)
-            const isComplete = owned.size === totalStickers
+            const isComplete = pasted.size === totalStickers
             const extras = getCountryExtrasCount(country.code)
 
             return (
@@ -292,7 +292,7 @@ function AlbumPageContent({ teams, players, userStickersMap: initialMap, userId 
                         isComplete ? 'text-primary' : 'text-white/80'
                       }`}
                     >
-                      {owned.size}/{totalStickers}
+                      {pasted.size}/{totalStickers}
                     </p>
                   </div>
                 </CardContent>
@@ -335,7 +335,7 @@ function AlbumPageContent({ teams, players, userStickersMap: initialMap, userId 
               <div className="text-center min-w-0 flex-1 px-2">
                 <p className="font-bold text-sm truncate">{activeCountry.name}</p>
                 <p className="text-[10px] text-muted-foreground">
-                  {getCountryOwnedStickers(activeCountry.code).size}/
+                  {getCountryPastedStickers(activeCountry.code).size}/
                   {activeCountry.skipStickers 
                     ? activeCountry.stickerCount - activeCountry.skipStickers.length 
                     : activeCountry.stickerCount}

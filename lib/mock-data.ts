@@ -1,5 +1,5 @@
 // Dados de exemplo para desenvolvimento e testes
-import type { User, Team, Player, UserSticker, Listing, TradeProposal, Duplicate } from './types'
+import type { User, Profile, Team, Player, UserSticker, Listing, TradeProposal, Duplicate, Notification } from './types'
 import { COUNTRY_ALBUMS, getStickerImagePath } from './album-images'
 
 // Mock Profile (matches the Profile interface in types.ts)
@@ -206,3 +206,27 @@ export const getCollectionStats = () => {
 
 // Compatibility alias
 export const mockCollectionStats = getCollectionStats()
+
+// Mock Notifications
+export const mockNotifications: Notification[] = [
+  {
+    id: 'notif-1',
+    user_id: MOCK_PROFILE.id,
+    type: 'trade_proposal',
+    title: 'Nova proposta de troca!',
+    message: 'Pedro quer trocar uma figurinha com você',
+    is_read: false,
+    created_at: new Date(Date.now() - 3600000).toISOString(), // 1h ago
+  },
+  {
+    id: 'notif-2',
+    user_id: MOCK_PROFILE.id,
+    type: 'listing_sold',
+    title: 'Figurinha vendida!',
+    message: 'Você vendeu a figurinha BRA1!',
+    is_read: true,
+    created_at: new Date(Date.now() - 86400000).toISOString(), // 1 day ago
+  },
+]
+
+export const MOCK_NOTIFICATIONS = mockNotifications
